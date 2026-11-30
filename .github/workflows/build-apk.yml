@@ -51,6 +51,14 @@ jobs:
           }
           EOF
           npx cap add android
+          python3 -c '
+          p = "android/app/src/main/AndroidManifest.xml"
+          s = open(p, encoding="utf-8").read()
+          s = s.replace("android:screenOrientation=\"portrait\"", "android:screenOrientation=\"sensorLandscape\"")
+          if "android:screenOrientation=" not in s:
+              s = s.replace("<activity", "<activity android:screenOrientation=\"sensorLandscape\"", 1)
+          open(p, "w", encoding="utf-8").write(s)
+          '
           npx cap sync android
           cat <<'EOF' >> android/app/build.gradle
 
