@@ -2,9 +2,9 @@
 
 **Kontakt:** | ✉️ rewol@post.cz | 🔗 [GitHub Profile](https://github.com/markdagles-wq)
 
-> **Poznámka k vývoji & AI:** Kódy, konfigurace, návrhy rozhraní i ladění v tomto repozitáři vznikají ve spolupráci s AI asistentem 
+> **Poznámka k vývoji & AI:** Kódy, konfigurace, návrhy rozhraní i ladění v tomto repozitáři vznikají ve spolupráci s AI asistentem. 
 
-                               jako iterativní inženýrský a experimentální pracovní prostor.
+                               Kompletní produkční role a citlivé konfigurace jsou z bezpečnostních důvodů neveřejné.
 
 ---
 
