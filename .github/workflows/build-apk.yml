@@ -52,6 +52,13 @@ jobs:
           EOF
           npx cap add android
           npx cap sync android
+          cat <<'EOF' >> android/app/build.gradle
+
+          configurations.all {
+              exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'
+              exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'
+          }
+          EOF
 
       - name: Build debug APK
         working-directory: APKA_FUN/mobile_cap/android
