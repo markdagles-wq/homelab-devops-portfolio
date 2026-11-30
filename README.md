@@ -4,7 +4,7 @@
 
 > **Poznámka k vývoji & AI:** Kódy, konfigurace, návrhy rozhraní i ladění v tomto repozitáři vznikají ve spolupráci s AI asistentem. 
 
-                               Kompletní produkční role a citlivé konfigurace jsou z bezpečnostních důvodů neveřejné.
+                               Citlivé konfigurace jsou z bezpečnostních důvodů neveřejné.
 
 ---
 
