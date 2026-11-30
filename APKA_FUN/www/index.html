@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Undersea Bubble Hunt</title>
+    <link rel="stylesheet" href="./static/style.css">
+</head>
+<body class="undersea-body">
+    <div class="wave-layer" aria-hidden="true">
+        <div class="sea-wave wave-back"></div>
+        <div class="sea-wave wave-front"></div>
+    </div>
+
+    <div class="sea-creatures" aria-hidden="true">
+        <div class="swimming-fish fish-gold">
+            <span class="fish-tail"></span>
+            <span class="fish-body"><span class="fish-eye"></span></span>
+        </div>
+
+        <div class="swimming-fish fish-violet">
+            <span class="fish-tail"></span>
+            <span class="fish-body"><span class="fish-eye"></span></span>
+        </div>
+
+        <div class="floating-starfish">✦</div>
+    </div>
+
+    <div class="seabed-layer" aria-hidden="true">
+        <div class="seaweed kelp-1"></div>
+        <div class="seaweed kelp-2"></div>
+        <div class="coral-bush"></div>
+        <div class="seaweed kelp-3"></div>
+        <div class="seaweed kelp-4"></div>
+
+        <div class="walking-octopus">
+            <div class="walker-head">
+                <span class="walker-eyes">● ●</span>
+            </div>
+            <div class="walker-legs">
+                <span></span><span></span><span></span><span></span>
+            </div>
+        </div>
+
+        <div class="crawling-crab">
+            <div class="crab-shell">
+                <span class="crab-eyes">● ●</span>
+            </div>
+            <div class="crab-legs">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+
+        <div class="seabed-sand"></div>
+    </div>
+
+    <div class="bubble-field" aria-hidden="true">
+        <span class="bubble b1"></span>
+        <span class="bubble b2"></span>
+        <span class="bubble b3"></span>
+        <span class="bubble b4"></span>
+        <span class="bubble b5"></span>
+    </div>
+
+    <canvas id="backdropCanvas" class="backdrop-canvas is-hidden"></canvas>
+
+    <div id="goldHudBar" class="gold-hud-bar is-hidden">
+        <span class="gold-hud-pill">★ GOLDEN: <strong id="goldTimerValue">60</strong>s</span>
+        <span class="gold-hud-pill">Score: <strong id="hudScoreValue">0</strong></span>
+        <span class="gold-hud-pill">Combo: <strong id="hudComboValue">x1</strong></span>
+        <button type="button" id="endGoldModeBtn" class="puffy-btn btn-aqua-bright gold-hud-btn">Back</button>
+    </div>
+
+    <div class="world-container">
+        <header class="kingdom-header">
+            <h1 class="kingdom-title">Undersea Bubble Hunt</h1>
+            <div class="header-badges">
+                <span class="status-tag">Wave <strong id="waveLevel">1</strong></span>
+                <span id="comboBadge" class="status-tag status-combo">Combo x1</span>
+                <span id="shieldBadge" class="status-tag status-shield is-hidden">Shield ON</span>
+            </div>
+        </header>
+
+        <section id="bubbleHuntSection" class="embedded-hunt-card" aria-label="Bubble and treasure hunt game">
+            <div class="hunt-topbar">
+                <span class="hunt-badge">Bubble +1 • Kelp +2 • Chest +3 • Star +5 • Shell = Shield • Urchin -2 • Shark = 0</span>
+                <div class="hunt-stats">
+                    <span class="hunt-pill">Score: <strong id="huntScore">0</strong></span>
+                    <span class="hunt-pill hunt-best">Best: <strong id="bestScore">0</strong></span>
+                    <button type="button" id="resetHuntBtn" class="puffy-btn btn-sun hunt-reset-btn">Reset</button>
+                </div>
+            </div>
+
+            <canvas id="bubbleHuntCanvas" width="840" height="420" class="embedded-canvas"></canvas>
+        </section>
+    </div>
+
+    <script src="./static/app.js"></script>
+</body>
+</html>
