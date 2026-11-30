@@ -10,18 +10,29 @@
     --aqua: #00f5d4;
 }
 
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
+}
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+    overscroll-behavior: none;
 }
 
 body.undersea-body {
     margin: 0;
-    min-height: 100vh;
+    min-height: 100dvh;
     font-family: "Trebuchet MS", "Comic Sans MS", "Segoe UI", sans-serif;
     color: var(--ink);
     background: linear-gradient(180deg, var(--abyss-top) 0%, var(--abyss-mid) 58%, #023e8a 100%);
-    overflow-x: hidden;
     position: relative;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
 }
 
 /* Vlny nahoře */
@@ -30,7 +41,7 @@ body.undersea-body {
     top: 0;
     left: 0;
     width: 100%;
-    height: 170px;
+    height: 120px;
     pointer-events: none;
     z-index: 0;
     overflow: hidden;
@@ -40,7 +51,7 @@ body.undersea-body {
     position: absolute;
     left: -10%;
     width: 120%;
-    height: 92px;
+    height: 76px;
     border-bottom: var(--border-w) solid var(--ink);
     border-radius: 0 0 48% 52% / 0 0 36px 36px;
 }
@@ -53,7 +64,7 @@ body.undersea-body {
 }
 
 .wave-back {
-    top: 26px;
+    top: 20px;
     background: linear-gradient(180deg, #90e0ef 0%, #00b4d8 100%);
     opacity: 0.72;
     animation: swayWave 10s ease-in-out infinite reverse;
@@ -152,17 +163,18 @@ body.undersea-body {
     left: 0;
     right: 0;
     bottom: 0;
-    height: 138px;
+    height: 96px;
     pointer-events: none;
     z-index: 0;
+    overflow: hidden;
 }
 
 .seabed-sand {
     position: absolute;
     left: -5%;
     right: -5%;
-    bottom: -12px;
-    height: 92px;
+    bottom: -10px;
+    height: 68px;
     background: linear-gradient(180deg, var(--sand-light) 0%, var(--sand-dark) 100%);
     border-top: var(--border-w) solid var(--ink);
     border-radius: 45% 55% 0 0 / 26px 26px 0 0;
@@ -171,9 +183,9 @@ body.undersea-body {
 
 .seaweed {
     position: absolute;
-    bottom: 54px;
+    bottom: 40px;
     width: 24px;
-    height: 76px;
+    height: 64px;
     background: linear-gradient(180deg, #2ec4b6 0%, #168aad 100%);
     border: 3px solid var(--ink);
     border-radius: 999px 999px 8px 8px;
@@ -181,17 +193,17 @@ body.undersea-body {
     animation: waveKelp 4.8s ease-in-out infinite;
 }
 
-.kelp-1 { left: 6%; height: 68px; animation-delay: 0s; }
-.kelp-2 { left: 10%; height: 90px; background: linear-gradient(180deg, #52b788 0%, #1b4332 100%); animation-delay: 0.9s; }
-.kelp-3 { right: 8%; height: 82px; animation-delay: 1.5s; }
-.kelp-4 { right: 12%; height: 62px; background: linear-gradient(180deg, #52b788 0%, #1b4332 100%); animation-delay: 2.2s; }
+.kelp-1 { left: 6%; height: 56px; animation-delay: 0s; }
+.kelp-2 { left: 10%; height: 74px; background: linear-gradient(180deg, #52b788 0%, #1b4332 100%); animation-delay: 0.9s; }
+.kelp-3 { right: 8%; height: 68px; animation-delay: 1.5s; }
+.kelp-4 { right: 12%; height: 52px; background: linear-gradient(180deg, #52b788 0%, #1b4332 100%); animation-delay: 2.2s; }
 
 .coral-bush {
     position: absolute;
-    bottom: 56px;
+    bottom: 42px;
     left: 48%;
     width: 48px;
-    height: 36px;
+    height: 32px;
     background: linear-gradient(180deg, #ff758f 0%, #d90429 100%);
     border: 3px solid var(--ink);
     border-radius: 26px 26px 8px 8px;
@@ -202,7 +214,7 @@ body.undersea-body {
 
 .walking-octopus {
     position: absolute;
-    bottom: 56px;
+    bottom: 42px;
     left: 0;
     width: 80px;
     z-index: 1;
@@ -247,7 +259,7 @@ body.undersea-body {
 
 .crawling-crab {
     position: absolute;
-    bottom: 55px;
+    bottom: 42px;
     right: 0;
     width: 56px;
     z-index: 1;
@@ -291,6 +303,7 @@ body.undersea-body {
     inset: 0;
     pointer-events: none;
     z-index: 0;
+    overflow: hidden;
 }
 
 .bubble {
@@ -313,7 +326,7 @@ body.undersea-body {
     position: fixed;
     inset: 0;
     width: 100vw;
-    height: 100vh;
+    height: 100dvh;
     z-index: 5;
     cursor: crosshair;
     touch-action: none;
@@ -322,57 +335,41 @@ body.undersea-body {
 .world-container {
     position: relative;
     z-index: 1;
-    max-width: 920px;
+    width: 100%;
+    max-width: 960px;
+    min-height: 100dvh;
     margin: 0 auto;
-    padding: 24px 16px 148px;
+    padding: 12px 10px 64px;
     display: flex;
     flex-direction: column;
-    gap: 18px;
-}
-
-.kingdom-header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
+    justify-content: center;
     gap: 12px;
-    background: linear-gradient(180deg, #ffffff 0%, #caf0f8 100%);
-    border: var(--border-w) solid var(--ink);
-    border-radius: 30px;
-    padding: 16px 22px;
-    box-shadow: 0 8px 0 var(--ink);
-}
-
-.kingdom-title {
-    margin: 0;
-    font-size: clamp(1.55rem, 3.4vw, 2.2rem);
-    line-height: 1.1;
 }
 
 .puffy-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
+    gap: 6px;
     cursor: pointer;
     font-family: inherit;
     font-weight: 800;
-    font-size: 0.96rem;
+    font-size: 0.9rem;
     color: var(--ink);
-    border: var(--border-w) solid var(--ink);
+    border: 3px solid var(--ink);
     border-radius: 999px;
-    padding: 9px 16px;
-    box-shadow: 0 5px 0 var(--ink);
+    padding: 7px 14px;
+    box-shadow: 0 4px 0 var(--ink);
     transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
 .puffy-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 7px 0 var(--ink);
+    box-shadow: 0 6px 0 var(--ink);
 }
 
 .puffy-btn:active {
-    transform: translateY(3px);
+    transform: translateY(2px);
     box-shadow: 0 2px 0 var(--ink);
 }
 
@@ -388,43 +385,36 @@ body.undersea-body {
     width: 100%;
     background: linear-gradient(180deg, #0096c7 0%, #023e8a 100%);
     border: var(--border-w) solid var(--ink);
-    border-radius: 30px;
-    padding: 16px 18px 18px;
-    box-shadow: 0 8px 0 var(--ink);
+    border-radius: 24px;
+    padding: 12px;
+    box-shadow: 0 6px 0 var(--ink);
 }
 
 .hunt-topbar {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
-}
-
-.hunt-badge {
-    background: #ffffff;
-    border: 3px solid var(--ink);
-    border-radius: 999px;
-    padding: 6px 13px;
-    font-weight: 800;
-    font-size: 0.84rem;
+    gap: 8px;
+    margin-bottom: 10px;
 }
 
 .hunt-stats {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    justify-content: center;
+    gap: 6px;
 }
 
 .hunt-pill {
     background: var(--sun);
     border: 3px solid var(--ink);
     border-radius: 999px;
-    padding: 5px 13px;
+    padding: 4px 11px;
     font-weight: 900;
-    font-size: 0.95rem;
+    font-size: 0.86rem;
+    white-space: nowrap;
 }
 
 .hunt-best {
@@ -432,56 +422,65 @@ body.undersea-body {
 }
 
 .hunt-reset-btn {
-    padding: 6px 14px;
-    font-size: 0.88rem;
+    padding: 5px 12px;
+    font-size: 0.84rem;
 }
 
 .embedded-canvas {
     display: block;
     width: 100%;
-    height: 400px;
+    height: auto;
+    aspect-ratio: 2 / 1;
+    max-height: calc(100dvh - 130px);
+    object-fit: contain;
     border: 3px solid var(--ink);
-    border-radius: 22px;
+    border-radius: 18px;
     background: linear-gradient(180deg, #00b4d8 0%, #0077b6 82%, #e09f3e 100%);
     cursor: crosshair;
     touch-action: none;
 }
 
-/* Kompaktní horní lišta při 60s zlatém režimu */
-.gold-hud-bar {
-    position: fixed;
-    top: 14px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 20;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 8px 14px;
-    background: linear-gradient(180deg, #fff3b0 0%, #ffbe0b 100%);
-    border: var(--border-w) solid var(--ink);
-    border-radius: 999px;
-    box-shadow: 0 6px 0 var(--ink);
-}
-
-.gold-hud-pill {
-    background: #ffffff;
-    border: 3px solid var(--ink);
-    border-radius: 999px;
-    padding: 4px 12px;
-    font-weight: 900;
-    font-size: 0.9rem;
-}
-
-.gold-hud-btn {
-    padding: 5px 13px;
-    font-size: 0.85rem;
-}
-
 .is-hidden {
     display: none !important;
+}
+
+@media (max-width: 600px) {
+    .sea-creatures {
+        opacity: 0.55;
+    }
+
+    .walking-octopus,
+    .crawling-crab {
+        display: none;
+    }
+
+    .world-container {
+        padding: 8px 6px 44px;
+    }
+
+    .embedded-hunt-card {
+        border-radius: 18px;
+        padding: 8px;
+    }
+
+    .hunt-topbar {
+        margin-bottom: 8px;
+    }
+
+    .hunt-pill {
+        font-size: 0.78rem;
+        padding: 3px 9px;
+    }
+
+    .hunt-reset-btn {
+        font-size: 0.78rem;
+        padding: 4px 10px;
+    }
+
+    .embedded-canvas {
+        border-radius: 14px;
+        max-height: calc(100dvh - 105px);
+    }
 }
 
 @keyframes riseBubble {
@@ -542,26 +541,4 @@ body.undersea-body {
 @keyframes stepTentacle {
     from { transform: rotate(-9deg); }
     to { transform: rotate(9deg); }
-}
-.header-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.status-tag {
-    background: #ffffff;
-    border: 3px solid var(--ink);
-    border-radius: 999px;
-    padding: 5px 12px;
-    font-weight: 900;
-    font-size: 0.88rem;
-}
-
-.status-combo {
-    background: #ffd166;
-}
-
-.status-shield {
-    background: var(--aqua);
 }

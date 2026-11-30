@@ -64,26 +64,9 @@
 
     <canvas id="backdropCanvas" class="backdrop-canvas is-hidden"></canvas>
 
-    <div id="goldHudBar" class="gold-hud-bar is-hidden">
-        <span class="gold-hud-pill">★ GOLDEN: <strong id="goldTimerValue">60</strong>s</span>
-        <span class="gold-hud-pill">Score: <strong id="hudScoreValue">0</strong></span>
-        <span class="gold-hud-pill">Combo: <strong id="hudComboValue">x1</strong></span>
-        <button type="button" id="endGoldModeBtn" class="puffy-btn btn-aqua-bright gold-hud-btn">Back</button>
-    </div>
-
     <div class="world-container">
-        <header class="kingdom-header">
-            <h1 class="kingdom-title">Undersea Bubble Hunt</h1>
-            <div class="header-badges">
-                <span class="status-tag">Wave <strong id="waveLevel">1</strong></span>
-                <span id="comboBadge" class="status-tag status-combo">Combo x1</span>
-                <span id="shieldBadge" class="status-tag status-shield is-hidden">Shield ON</span>
-            </div>
-        </header>
-
         <section id="bubbleHuntSection" class="embedded-hunt-card" aria-label="Bubble and treasure hunt game">
             <div class="hunt-topbar">
-                <span class="hunt-badge">Bubble +1 • Kelp +2 • Chest +3 • Star +5 • Shell = Shield • Urchin -2 • Shark = 0</span>
                 <div class="hunt-stats">
                     <span class="hunt-pill">Score: <strong id="huntScore">0</strong></span>
                     <span class="hunt-pill hunt-best">Best: <strong id="bestScore">0</strong></span>

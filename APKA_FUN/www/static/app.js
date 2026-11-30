@@ -7,16 +7,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const backdropCanvas = document.getElementById("backdropCanvas");
     const scoreEl = document.getElementById("huntScore");
     const bestScoreEl = document.getElementById("bestScore");
-    const waveLevelEl = document.getElementById("waveLevel");
-    const comboBadgeEl = document.getElementById("comboBadge");
-    const shieldBadgeEl = document.getElementById("shieldBadge");
     const resetHuntBtn = document.getElementById("resetHuntBtn");
-
-    const goldHudBar = document.getElementById("goldHudBar");
-    const goldTimerEl = document.getElementById("goldTimerValue");
-    const hudScoreEl = document.getElementById("hudScoreValue");
-    const hudComboEl = document.getElementById("hudComboValue");
-    const endGoldModeBtn = document.getElementById("endGoldModeBtn");
 
     if (!localCanvas) return;
 
@@ -50,7 +41,7 @@ document.addEventListener("DOMContentLoaded", function () {
         x: 110,
         y: 210,
         r: 17,
-        speed: 4.4,
+        speed: 4.5,
         targetX: 110,
         targetY: 210,
         angle: 0
@@ -60,7 +51,7 @@ document.addEventListener("DOMContentLoaded", function () {
         x: -80,
         y: 190,
         r: 23,
-        vx: 2.2,
+        vx: 2.15,
         dir: 1,
         wobble: 0
     };
@@ -97,29 +88,22 @@ document.addEventListener("DOMContentLoaded", function () {
         wave = Math.max(1, Math.floor(score / 35) + 1);
     }
 
+    function getWaveSpeedScale() {
+        return 1 + Math.min(0.65, (wave - 1) * 0.08);
+    }
+
     function syncHud() {
         updateWave();
         if (score > bestScore) {
             bestScore = score;
             saveBestScore(bestScore);
         }
-        const mult = getComboMultiplier();
-        const multLabel = "x" + (Number.isInteger(mult) ? String(mult) : mult.toFixed(1));
+
+        fish.speed = (goldModeActive ? 6.0 : 4.5) * getWaveSpeedScale();
+        patrolShark.vx = (goldModeActive ? 3.4 : 2.15) * getWaveSpeedScale();
 
         if (scoreEl) scoreEl.textContent = String(score);
         if (bestScoreEl) bestScoreEl.textContent = String(bestScore);
-        if (hudScoreEl) hudScoreEl.textContent = String(score);
-        if (waveLevelEl) waveLevelEl.textContent = String(wave);
-        if (comboBadgeEl) comboBadgeEl.textContent = "Combo " + multLabel;
-        if (hudComboEl) hudComboEl.textContent = multLabel;
-        if (shieldBadgeEl) {
-            if (shieldTimer > 0) {
-                shieldBadgeEl.classList.remove("is-hidden");
-                shieldBadgeEl.textContent = "Shield " + Math.ceil(shieldTimer / 60) + "s";
-            } else {
-                shieldBadgeEl.classList.add("is-hidden");
-            }
-        }
     }
 
     function getActiveCanvas() {
@@ -137,7 +121,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     window.addEventListener("resize", function () {
-        if (goldModeActive) {
+        if (goldModeActive && backdropCanvas) {
             resizeBackdropCanvas();
             clampEntitiesToBounds(backdropCanvas.width, backdropCanvas.height);
         }
@@ -167,10 +151,6 @@ document.addEventListener("DOMContentLoaded", function () {
             color: color,
             life: 40
         });
-    }
-
-    function getWaveSpeedScale() {
-        return 1 + Math.min(0.65, (wave - 1) * 0.08);
     }
 
     function createLootItem(forcedKind, width, height) {
@@ -267,13 +247,13 @@ document.addEventListener("DOMContentLoaded", function () {
             urchins.push(createUrchin(w, h));
         }
 
-        patrolShark.vx = (goldModeActive ? 3.4 : 2.15) * getWaveSpeedScale();
-        fish.speed = goldModeActive ? 6.0 : 4.5;
         fish.x = Math.min(140, w * 0.2);
         fish.y = h * 0.5;
         fish.targetX = fish.x;
         fish.targetY = fish.y;
         fish.angle = 0;
+
+        syncHud();
     }
 
     function startGoldMode() {
@@ -283,27 +263,19 @@ document.addEventListener("DOMContentLoaded", function () {
         sandCrab = null;
         crabSpawnTimer = 65;
         goldTimeRemaining = GOLD_DURATION_SECONDS;
-        if (goldTimerEl) goldTimerEl.textContent = String(goldTimeRemaining);
 
         if (backdropCanvas) {
             resizeBackdropCanvas();
             backdropCanvas.classList.remove("is-hidden");
         }
-        if (goldHudBar) {
-            goldHudBar.classList.remove("is-hidden");
-        }
 
         populateEntitiesForMode();
-        syncHud();
 
         if (goldCountdownInterval) {
             clearInterval(goldCountdownInterval);
         }
         goldCountdownInterval = setInterval(function () {
             goldTimeRemaining -= 1;
-            if (goldTimerEl) {
-                goldTimerEl.textContent = String(Math.max(0, goldTimeRemaining));
-            }
             if (goldTimeRemaining <= 0) {
                 stopGoldMode();
             }
@@ -321,15 +293,11 @@ document.addEventListener("DOMContentLoaded", function () {
             clearInterval(goldCountdownInterval);
             goldCountdownInterval = null;
         }
-        if (goldHudBar) {
-            goldHudBar.classList.add("is-hidden");
-        }
         if (backdropCanvas) {
             backdropCanvas.classList.add("is-hidden");
         }
 
         populateEntitiesForMode();
-        syncHud();
     }
 
     function resetGame() {
@@ -354,7 +322,6 @@ document.addEventListener("DOMContentLoaded", function () {
         patrolShark.wobble = 0;
 
         populateEntitiesForMode();
-        syncHud();
     }
 
     function setTargetFromClientCoords(clientX, clientY, targetCanvas) {
@@ -385,9 +352,6 @@ document.addEventListener("DOMContentLoaded", function () {
     if (resetHuntBtn) {
         resetHuntBtn.addEventListener("click", resetGame);
     }
-    if (endGoldModeBtn) {
-        endGoldModeBtn.addEventListener("click", stopGoldMode);
-    }
 
     function pointsForKind(kind) {
         const modeMult = goldModeActive ? 2 : 1;
@@ -400,7 +364,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function updateSandCrab(w, h) {
-        // Krab vylézá z písku často ve zlatém režimu i občas v běžném režimu
         if (!sandCrab) {
             crabSpawnTimer -= 1;
             if (crabSpawnTimer <= 0) {
@@ -479,13 +442,11 @@ document.addEventListener("DOMContentLoaded", function () {
         if (sharkCooldown > 0) sharkCooldown -= 1;
         if (shieldTimer > 0) {
             shieldTimer -= 1;
-            if (shieldTimer % 20 === 0) syncHud();
         }
         if (comboDecayTimer > 0) {
             comboDecayTimer -= 1;
             if (comboDecayTimer === 0 && comboCount > 0) {
                 comboCount = 0;
-                syncHud();
             }
         }
 
@@ -585,7 +546,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (it.kind === "fake_bubble") {
                     addPopup(it.x, it.y, "POP!", "#caf0f8");
                 } else if (it.kind === "shield") {
-                    shieldTimer = 420; // 7 sekund ochrany
+                    shieldTimer = 420;
                     comboCount += 1;
                     comboDecayTimer = 240;
                     syncHud();
