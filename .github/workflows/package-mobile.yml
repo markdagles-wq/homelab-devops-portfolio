@@ -1,0 +1,17 @@
+name: Package Mobile App
+
+on:
+  workflow_dispatch:
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zip mobile app
+        run: zip -r arctic-gelato-mobile.zip arctic-gelato-mobile
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: arctic-gelato-mobile
+          path: arctic-gelato-mobile.zip
