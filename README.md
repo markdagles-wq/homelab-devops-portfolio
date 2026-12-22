@@ -1,128 +1,127 @@
 # ⚙️ HomeLab, System Administration & Infrastructure Portfolio
 
-**Kontakt:** | ✉️ rewol@post.cz | 🔗 [GitHub Profile](https://github.com/markdagles-wq)
+**Contact:** | ✉️ rewol@post.cz | 🔗 [GitHub Profile](https://github.com/markdagles-wq)
 
-> **Poznámka k vývoji & AI:** Kódy, konfigurace, návrhy rozhraní i ladění v tomto repozitáři vznikají ve spolupráci s AI asistentem. 
+> **Note on Development & AI:** Code, configurations, UI drafts, and debugging in this repository are created in collaboration with an AI assistant.
 
-                               Citlivé konfigurace jsou z bezpečnostních důvodů neveřejné.
-
----
-
-### 🛰️ Očekávané novinky & Stav vývoje
-> *Tento repozitář je živý organismus. Pravidelně sem doplňuji nové moduly, skripty a ukázky z reálného provozu mých Debian serverů.*
-
-- **Aktuální verze:** Stabilní jádro kontejnerové orchestrace a bezpečnostních bran.
-- **Dlouhodobě rozšiřuji:** Ansible role o automatický backup management a integraci s novým monitoring dashboardem. *(Sledujte commity!)*
+                               Sensitive configurations are private for security reasons.
 
 ---
 
-### 🎥 Živé video-ukázky z terminálu (Silent Demos)
+### 🛰️ Upcoming Updates & Development Status
+> *This repository is a living organism. I regularly add new modules, scripts, and real-world operational examples from my Debian servers.*
+
+- **Current version:** Stable core of container orchestration and security gateways.
+- **Long-term expansion:** Ansible roles with automated backup management and integration with a new monitoring dashboard. *(Watch the commits!)*
+
+---
+
+### 🎥 Live Terminal Demos (Silent Demos)
 
 <details>
-<summary><b>🟢 Nejnovější přidaná ukázka: ARK Enterprise Cockpit & Hardware Orchestration (Klikni pro rozbalení)</b></summary>
+<summary><b>🟢 Latest Added Demo: ARK Enterprise Cockpit & Hardware Orchestration (Click to expand)</b></summary>
 
 [![ARK TUI Demo](https://img.youtube.com/vi/eF7yAbskCuc/mqdefault.jpg)](https://youtu.be/eF7yAbskCuc)
-- *Živá ukázka TUI kokpitu pro správu RAPL limitů, Lenovo ACPI baterie (80%), NVIDIA telemetrie a GreenOps úspor.*
+- *Live demo of the TUI cockpit for RAPL limits, Lenovo ACPI battery (80%), NVIDIA telemetry, and GreenOps power savings.*
 
 </details>
 
 <details>
-<summary><b>🖥️ Starší / Základní video-ukázky (Klikni pro rozbalení)</b></summary>
+<summary><b>🖥️ Older / Core Video Demos (Click to expand)</b></summary>
 
-- **CLI Analýza RAM (`scripts/monitor_sluzeb.py`):**
-  [![Monitor služeb Demo](https://img.youtube.com/vi/V-Lv1OOfGRc/mqdefault.jpg)](https://youtu.be/V-Lv1OOfGRc)
-- **Systémová diagnostika (`scripts/ark_sys_health.py`):**
+- **CLI RAM Analysis (`scripts/monitor_sluzeb.py`):**
+  [![Service Monitor Demo](https://img.youtube.com/vi/V-Lv1OOfGRc/mqdefault.jpg)](https://youtu.be/V-Lv1OOfGRc)
+- **System Diagnostics (`scripts/ark_sys_health.py`):**
   [![Sys Health Demo](https://img.youtube.com/vi/_V8-E2RFi0w/mqdefault.jpg)](https://youtu.be/_V8-E2RFi0w)
 </details>
 
 ---
 
-### 🧬 Architektura v kostce (Struktura projektu)
+### 🧬 Architecture at a Glance (Project Structure)
 
 <details>
-<summary><b>🗃️ Zobrazit stromovou strukturu repozitáře (Klikni pro rozbalení)</b></summary>
+<summary><b>🗃️ Show repository tree structure (Click to expand)</b></summary>
 
 ```text
 homelab-devops-portfolio/
-├── README.md              <-- Dokumentace a portfolio
-├── deploy.py              <-- Auto-deploy s bezpečnostní bránou a generátorem hashů
-├── verify.py              <-- Skript pro ověření kryptografické integrity podle manifestu
-├── manifest.sha256        <-- Automatický kryptografický manifest integrity
-├── APKA_FUN/              <-- Webová mini-hra a sestavení pro Android (Capacitor)
-├── ai_hub/                <-- Podman orchestrace & AI Sandbox (Qwen + Phi-4 Guard)
-├── ansible/               <-- IaC: site.yml a modulární role (Podman, Traefik, Control Plane)
-└── scripts/               <-- Systemd/CLI utility (monitor_sluzeb.py, ark_sys_health.py)
+├── README.md              <-- Documentation and portfolio
+├── deploy.py              <-- Auto-deploy with security gate and hash generator
+├── verify.py              <-- Cryptographic integrity verification against manifest
+├── manifest.sha256        <-- Automated cryptographic integrity manifest
+├── APKA_FUN/              <-- Web mini-game and Android build (Capacitor)
+├── ai_hub/                <-- Podman orchestration & AI Sandbox (Qwen + Phi-4 Guard)
+├── ansible/               <-- IaC: site.yml and modular roles (Podman, Traefik, Control Plane)
+└── scripts/               <-- Systemd/CLI utilities (monitor_sluzeb.py, ark_sys_health.py)
 
-📂 Inženýrský přístup & Klíčové pilíře
+📂 Engineering Approach & Core Pillars
 
-    🔒 Security & Supply Chain: Vlastní deploy.py (sken citlivých dat před pushem) + automatický manifest.sha256 pro ověření integrity.
+🔒 Security & Supply Chain: Custom deploy.py (pre-push secret/sensitive-data scan) + automated manifest.sha256 for integrity verification.
 
-    🔋 Performance & Kernel Tuning: zRAM (zstd 25 %), RAM optimalizace a TPM2 + LUKS odemykání disků na Debian CLI.
+🔋 Performance & Kernel Tuning: zRAM (zstd 25%), RAM optimization, and TPM2 + LUKS disk unlocking on Debian CLI.
 
-    ⚡ IaC & Orchestrace: Modularizované Ansible role, bezrootový Podman (/opt/clients/) + reverzní proxy Traefik.
+⚡ IaC & Orchestration: Modular Ansible roles, rootless Podman (/opt/clients/) + Traefik reverse proxy.
 
-    🤖 Spolupráce s AI: Rychlé prototypování, revize kódu, mobilní ladění a tvorba skriptů s pomocí AI asistenta.
+🤖 AI Collaboration: Rapid prototyping, code review, mobile debugging, and scripting with an AI assistant.
 
-🛠️ Kompletní technická specifikace & detaily konfigurace
-Hardware, Kernel & Bezpečnost
+🛠️ Complete Technical Specification & Configuration Details
+Hardware, Kernel & Security
 
-    Hardware Tuning: Běží na HP EliteDesk G4 / ThinkPad, fyzický tuning a BIOS hardening.
+Hardware Tuning: Runs on HP EliteDesk G4 / ThinkPad, physical tuning, and BIOS hardening.
 
-    LUKS + TPM2 (Clevis): Automatické bezpečné odemykání NVMe disků vázané na TPM2 (PCR 7).
+LUKS + TPM2 (Clevis): Automated, secure NVMe disk unlocking bound to TPM2 (PCR 7).
 
-    Power Management: Systemd služba pro řízení Intel RAPL Power Limitů a úsporu wattů.
+Power Management: Systemd service for Intel RAPL power limits and wattage reduction.
 
-    RAM Optimization: Přechod z diskového swapu na zRAM (zstd 25 %), využití tmpfs pro /tmp.
+RAM Optimization: Transition from disk swap to zRAM (zstd 25%), using tmpfs for /tmp.
 
-Infrastructure as Code & Orchestrace
+Infrastructure as Code & Orchestration
 
-    Ansible Role: Modularizovaná struktura pro bezpečný deployment (site.yml).
+Ansible Roles: Modular structure for safe deployments (site.yml).
 
-    SSH Hardening: Vypnutí hesel, změna portů, správa SSH klíčů.
+SSH Hardening: Password auth disabled, port changes, SSH key management.
 
-    Podman Compose: Izolované klientské kontejnery v /opt/clients/ s právy (0750).
+Podman Compose: Isolated client containers in /opt/clients/ with (0750) permissions.
 
-    Traefik Gateway: Automatizovaná reverzní proxy a správa klientských subdomén.
+Traefik Gateway: Automated reverse proxy and client subdomain management.
 
 Integrity & Deploy Automation
 
-    deploy.py: Python utilita pro skenování diffu a zamezení úniku klíčů/hesel.
+deploy.py: Python utility for diff scanning and preventing key/password leaks.
 
-    Integrity Manifest: SHA-256 hashovací brána garantující neporušenost souborů při přenosu.
+Integrity Manifest: SHA-256 hash gate guaranteeing file integrity during transfer.
 
-🚀 Budoucí směr & Enterprise Rozšíření (Vrchol ledovce)
+🚀 Future Direction & Enterprise Extensions (Tip of the Iceberg)
 
-Tento veřejný repozitář slouží jako čistá ukázka mého přístupu, psaní udržitelného kódu a důrazu na bezpečnost (IaC, Podman, LUKS/TPM2).
+This public repository serves as a clean showcase of my approach, maintainable code, and emphasis on security (IaC, Podman, LUKS/TPM2).
 
-     V produkčním prostředí a širším měřítku však stavím a spravuji komplexní distribuované systémy:
+In production and at larger scale, I build and manage complex distributed systems:
 
-    ☁️ Cloud & Hybridní Architektura: Propojení lokálních serverů s cloudovým prostředím pro škálovatelné webové aplikace, efektivní 
-    
-    load balancing a pokročilou správu infrastruktury.
+☁️ Cloud & Hybrid Architecture: Connecting local servers with cloud environments for scalable web apps, effective
 
-    🔒 Zero-Trust & Tailscale Mesh: Budování pokročilých síťových topologií pomocí Tailscale tunelů pro šifrovanou, bezpečnou a izolovanou
-    
-     komunikaci mezi uzly bez nutnosti otevírat porty do veřejného internetu.
+load balancing, and advanced infrastructure management.
 
-    🚢 GitOps & CI/CD (Argo CD / GitHub): Nasazení moderních GitOps praktik – automatizované synchronizace stavu infrastruktury, verzování 
-    
-    konfigurací a zero-downtime deploymentů pomocí nástrojů jako Argo CD a GitHub Actions.
+🔒 Zero-Trust & Tailscale Mesh: Building network topologies with Tailscale tunnels for encrypted, secure, isolated
 
-    ☸️ Kubernetes / K3s Orchestrace: Přechod od kontejnerizovaných služeb k plnohodnotné orchestraci clusterů pomocí K3s pro vysokou dostupnost
-    
-     (HA), auto-healing a škálování klientských aplikací.
+ node communication without exposing ports to the public internet.
 
-    🗄️ Databázové Architektury & Resilientní Backup: Návrh robustních databázových vrstev, automatizované replikace, šifrovaných off-site záloh 
-    
-    a strategií pro okamžitou obnovu.
+🚢 GitOps & CI/CD (Argo CD / GitHub): Modern GitOps practices — automated infrastructure state sync, config versioning,
 
-🔒 Poznámka & Kontakt
+and zero-downtime deployments using Argo CD and GitHub Actions.
 
-    Kompletní produkční role a citlivé konfigurace jsou z bezpečnostních důvodů neveřejné.
+☸️ Kubernetes / K3s Orchestration: Moving from containerized services to full cluster orchestration with K3s for high availability
 
-    Rád vám celou architekturu detailně představím a vysvětlím při osobním pohovoru.
+ (HA), auto-healing, and scaling client apps.
 
-    ✉️ Email: rewol@post.cz
+🗄️ Database Architectures & Resilient Backup: Robust database layers, automated replication, encrypted off-site backups,
 
-    🔗 GitHub: markdagles-wq
-    
+and fast recovery strategies.
+
+🔒 Note & Contact
+
+Full production roles and sensitive configurations remain private for security reasons.
+
+Happy to walk through the entire architecture in detail during a technical interview.
+
+✉️ Email: rewol@post.cz
+
+🔗 GitHub: markdagles-wq
