@@ -21,7 +21,7 @@
 <details>
 <summary><b>🟢 Latest Added Demo: ARK Enterprise Cockpit & Hardware Orchestration (Click to expand)</b></summary>
 
-[![ARK TUI Demo](https://img.youtube.com/vi/eF7yAbskCuc/mqdefault.jpg)](https://youtu.be/eF7yAbskCuc)
+[![Cyber Craft Maps](https://img.youtube.com/vi/3BTeHFNABpU/mqdefault.jpg)](https://www.youtube.com/watch?v=3BTeHFNABpU)
 - *Live demo of the TUI cockpit for RAPL limits, Lenovo ACPI battery (80%), NVIDIA telemetry, and GreenOps power savings.*
 
 </details>
@@ -30,9 +30,9 @@
 <summary><b>🖥️ Older / Core Video Demos (Click to expand)</b></summary>
 
 - **CLI RAM Analysis (`scripts/monitor_sluzeb.py`):**
-  [![Service Monitor Demo](https://img.youtube.com/vi/V-Lv1OOfGRc/mqdefault.jpg)](https://youtu.be/V-Lv1OOfGRc)
+  [![AI TXT READER](https://img.youtube.com/vi/teNZIjeBTik/mqdefault.jpg)](https://www.youtube.com/watch?v=teNZIjeBTik&list=PLFEI4nssZzHs)
 - **System Diagnostics (`scripts/ark_sys_health.py`):**
-  [![Sys Health Demo](https://img.youtube.com/vi/_V8-E2RFi0w/mqdefault.jpg)](https://youtu.be/_V8-E2RFi0w)
+  [![AI Lenovo Y530](https://img.youtube.com/vi/EknrlCWzCBE/mqdefault.jpg)](https://www.youtube.com/watch?v=EknrlCWzCBE&list=PLFEI4nssZzHs&index=2)
 </details>
 
 ---
