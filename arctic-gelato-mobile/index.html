@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#3b82a6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Arctic Gelato Memory</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body class="arctic-body">
+    <div class="arctic-decor" aria-hidden="true">
+        <div class="arctic-sky-glow"></div>
+        <div class="arctic-mountains"></div>
+        <div class="arctic-glaciers"></div>
+        <div class="arctic-igloo"></div>
+
+        <div class="drift-item drift-cone">🍦</div>
+        <div class="drift-item drift-scoop">🍨</div>
+        <div class="drift-item drift-spoon">🥄</div>
+        <div class="drift-item drift-pop">🍧</div>
+        <div class="drift-item drift-eskimo">🧊</div>
+    </div>
+
+    <main class="game-window">
+        <header class="game-header">
+            <h1 class="game-title">Arctic Gelato Memory</h1>
+            <div class="hud-stats">
+                <span id="levelBadge" class="hud-pill">Level 1 • 4x4</span>
+                <span id="bestBadge" class="hud-pill">Best: Level 1</span>
+                <span id="timerBadge" class="hud-pill">60 s</span>
+                <span id="movesBadge" class="hud-pill">Moves: 0</span>
+                <button type="button" id="pauseBtn" class="action-btn btn-ice">Pause</button>
+                <button type="button" id="restartBtn" class="action-btn btn-accent">Restart</button>
+                <button type="button" id="newGameBtn" class="action-btn btn-ice">New Game</button>
+            </div>
+        </header>
+
+        <div class="timer-track" aria-hidden="true">
+            <div id="timerFill" class="timer-fill"></div>
+        </div>
+
+        <section class="board-frame" aria-label="Memory board">
+            <div id="memoryGrid" class="memory-grid" role="grid"></div>
+        </section>
+
+        <footer class="game-footer">
+            <div id="levelControls" class="level-controls is-hidden">
+                <button type="button" id="nextLevelBtn" class="action-btn btn-mint">Next Level</button>
+                <button type="button" id="retryLevelBtn" class="action-btn btn-accent is-hidden">Retry Level</button>
+            </div>
+        </footer>
+    </main>
+
+    <script src="./memory_game.js"></script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", function () {
+                navigator.serviceWorker.register("./sw.js").catch(function () {});
+            });
+        }
+    </script>
+</body>
+</html>
