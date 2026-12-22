@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Android APKs
 
 on:
   workflow_dispatch:
@@ -6,7 +6,7 @@ on:
     branches: [ main ]
 
 jobs:
-  build-apk:
+  build-arctic-gelato:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -31,49 +31,79 @@ jobs:
         run: |
           export ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
           export ANDROID_HOME=$ANDROID_SDK_ROOT
-          SDKMANAGER=$(find "$ANDROID_SDK_ROOT" -name sdkmanager -type f 2>/dev/null | head -n 1)
-          echo "Using sdkmanager: $SDKMANAGER"
-          (yes || true) | "$SDKMANAGER" --sdk_root="$ANDROID_SDK_ROOT" --licenses >/dev/null
-          "$SDKMANAGER" --sdk_root="$ANDROID_SDK_ROOT" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          SDKMANAGER=$(find "$ANDROID_SDK_ROOT" -name sdkmanager -type f | head -n 1)
+          yes | "$SDKMANAGER" --sdk_root="$ANDROID_SDK_ROOT" "platform-tools" "platforms;android-34" "build-tools;34.0.0" || true
 
-      - name: Initialize Capacitor Android wrapper
-        working-directory: APKA_FUN
+      - name: Prepare Capacitor Android project
+        working-directory: arctic-gelato-mobile
         run: |
-          mkdir -p mobile_cap
-          cd mobile_cap
-          npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
-          cat <<'EOF' > capacitor.config.json
-          {
-            "appId": "com.example.underseabubblehunt",
-            "appName": "Undersea Bubble Hunt",
-            "webDir": "../www"
-          }
-          EOF
-          npx cap add android
-          python3 -c '
-          p = "android/app/src/main/AndroidManifest.xml"
-          s = open(p, encoding="utf-8").read()
-          s = s.replace("android:screenOrientation=\"portrait\"", "android:screenOrientation=\"sensorLandscape\"")
-          if "android:screenOrientation=" not in s:
-              s = s.replace("<activity", "<activity android:screenOrientation=\"sensorLandscape\"", 1)
-          open(p, "w", encoding="utf-8").write(s)
-          '
+          if [ ! -f package.json ]; then npm init -y; fi
+          npm install --no-save @capacitor/core @capacitor/cli @capacitor/android
+          if [ ! -f capacitor.config.json ] && [ ! -f capacitor.config.ts ]; then
+            npx cap init "Arctic Gelato Memory" "com.homelab.arcticgelato" --web-dir=www
+          fi
+          if [ ! -d android ]; then npx cap add android; fi
           npx cap sync android
-          cat <<'EOF' >> android/app/build.gradle
-
-          configurations.all {
-              exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'
-              exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'
-          }
-          EOF
 
       - name: Build debug APK
-        working-directory: APKA_FUN/mobile_cap/android
-        run: chmod +x gradlew && ./gradlew assembleDebug
+        working-directory: arctic-gelato-mobile/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
 
-      - name: Upload APK artifact
+      - name: Upload Arctic Gelato APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: arctic-gelato-memory-apk
+          path: arctic-gelato-mobile/android/app/build/outputs/apk/debug/*.apk
+
+  build-undersea-bubble:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate www static bundle
+        working-directory: APKA_FUN
+        run: python3 build_www.py
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - name: Setup Android SDK
+        run: |
+          export ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
+          export ANDROID_HOME=$ANDROID_SDK_ROOT
+          SDKMANAGER=$(find "$ANDROID_SDK_ROOT" -name sdkmanager -type f | head -n 1)
+          yes | "$SDKMANAGER" --sdk_root="$ANDROID_SDK_ROOT" "platform-tools" "platforms;android-34" "build-tools;34.0.0" || true
+
+      - name: Prepare Capacitor Android project
+        working-directory: APKA_FUN
+        run: |
+          if [ ! -f package.json ]; then npm init -y; fi
+          npm install --no-save @capacitor/core @capacitor/cli @capacitor/android
+          if [ ! -f capacitor.config.json ] && [ ! -f capacitor.config.ts ]; then
+            npx cap init "Undersea Bubble Hunt" "com.homelab.underseabubble" --web-dir=www
+          fi
+          if [ ! -d android ]; then npx cap add android; fi
+          npx cap sync android
+
+      - name: Build debug APK
+        working-directory: APKA_FUN/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload Undersea Bubble APK
         uses: actions/upload-artifact@v4
         with:
           name: undersea-bubble-hunt-apk
-          path: APKA_FUN/mobile_cap/android/app/build/outputs/apk/debug/app-debug.apk
+          path: APKA_FUN/android/app/build/outputs/apk/debug/*.apk
