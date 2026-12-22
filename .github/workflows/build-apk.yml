@@ -13,7 +13,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Generate www static bundle
-        working-directory: artic-gelado-mobile
+        working-directory: artic-gelato-mobile
         run: python3 build_www.py
 
       - name: Setup Node.js
