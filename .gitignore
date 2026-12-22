@@ -5,6 +5,7 @@
 id_rsa*
 *.vault
 secrets/
+downloads/
 config.private.yml
 
 # Logy a dočasné soubory
